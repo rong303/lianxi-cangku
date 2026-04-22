@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">待办</h1>
+      <p class="app__subtitle">记录今天要做的事</p>
+    </header>
+
+    <form class="todo-form" id="todoForm" autocomplete="off">
+      <label class="visually-hidden" for="todoInput">新任务</label>
+      <input
+        type="text"
+        id="todoInput"
+        class="todo-form__input"
+        placeholder="添加任务，按 Enter 保存"
+        maxlength="500"
+        required
+      />
+      <button type="submit" class="todo-form__submit">添加</button>
+    </form>
+
+    <nav class="filters" aria-label="筛选">
+      <button type="button" class="filters__btn filters__btn--active" data-filter="all">全部</button>
+      <button type="button" class="filters__btn" data-filter="active">未完成</button>
+      <button type="button" class="filters__btn" data-filter="completed">已完成</button>
+    </nav>
+
+    <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+
+    <footer class="app__footer">
+      <span class="app__count" id="todoCount">0 项未完成</span>
+      <button type="button" class="app__clear" id="clearCompleted" hidden>清除已完成</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
